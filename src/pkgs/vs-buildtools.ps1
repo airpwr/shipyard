@@ -60,6 +60,9 @@ function global:Install-PwrPackage {
 		Replace('reg query "%1\Microsoft\Microsoft SDKs\Windows\v10.0" /v "InstallationFolder"', 'echo InstallationFolder X %~dp0..\..\..\..\..\..\..\Windows Kits\10\').
 		Replace('reg query "%1\Microsoft\Microsoft SDKs\Windows\v8.1" /v "InstallationFolder"', 'echo InstallationFolder X %~dp0..\..\..\..\..\..\..\Windows Kits\8.1\').
 		Replace('reg query "%1\Microsoft\Windows Kits\Installed Roots" /v "KitsRoot10"', 'echo KitsRoot10 X %~dp0..\..\..\..\..\..\..\Windows Kits\10\'))
+	Get-ChildItem '\pkg' 'Microsoft.CodeCoverage.Console.exe.config' -Recurse -File | ForEach-Object {
+		[IO.File]::WriteAllText($_.FullName, [IO.File]::ReadAllText($_.FullName).Replace('<runtime>', '<runtime><enforceFIPSPolicy enabled="false"/>'))
+	}
 	Write-Output 'Done Hacking'
 	$PwrPackageVars = @{}
 	foreach ($msvc in $MSVCVersions) {
